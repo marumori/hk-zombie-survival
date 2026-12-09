@@ -26,20 +26,20 @@ window.HKDATA = {
   homes:["公屋單位","私人屋苑","唐樓單位","村屋","居屋單位"],
   outbreakLabels:{"weekday-am":"返工高峰","weekday-pm":"放工人潮","weekend":"週末商圈","storm":"惡劣天氣","night":"深夜時段"},
   items:{
-    water:{name:"食水",unit:"L",weight:1,icon:"💧"},food:{name:"乾糧",unit:"份",weight:.45,icon:"🥫"},
+    water:{name:"食水",unit:"L",weight:1,icon:"💧"},food:{name:"每日口糧包",unit:"份",weight:.65,icon:"🥫"},
     medicine:{name:"急救藥物",unit:"份",weight:.2,icon:"🩹"},fuel:{name:"燃料",unit:"罐",weight:.9,icon:"🔥"},
     battery:{name:"電池",unit:"組",weight:.15,icon:"🔋"},materials:{name:"五金材料",unit:"份",weight:1.2,icon:"🔩"},
     cash:{name:"現金",unit:"元",weight:0,icon:"💵"},tools:{name:"工具",unit:"套",weight:2,icon:"🧰"}
   },
   actions:[
-    {id:"secure",name:"檢查及加固住所",desc:"改善防禦，降低夜間入侵風險",icon:"▣",cost:12,kind:"home"},
-    {id:"scavenge",name:"附近搜刮",desc:"到附近店舖及公共空間尋找物資",icon:"⌕",cost:22,kind:"out"},
-    {id:"water",name:"收集及處理食水",desc:"補充可用食水，消耗時間",icon:"≈",cost:8,kind:"home"},
-    {id:"rest",name:"休息與整理",desc:"恢復體力及精神",icon:"☾",cost:4,kind:"home"},
-    {id:"radio",name:"監聽緊急廣播",desc:"獲取區域風險與撤離線索",icon:"⌁",cost:5,kind:"home"},
-    {id:"community",name:"聯絡鄰里",desc:"建立互助關係，可能獲得支援",icon:"◎",cost:10,kind:"home"},
-    {id:"travel",name:"前往其他地區",desc:"改變位置，尋找不同資源",icon:"➜",cost:28,kind:"out"},
-    {id:"craft",name:"製作簡易防禦裝置",desc:"消耗五金材料提升據點防禦",icon:"⚒",cost:15,kind:"home"}
+    {id:"secure",duration:45,name:"檢查及加固住所",desc:"改善防禦，降低夜間入侵風險",icon:"▣",cost:12,kind:"home"},
+    {id:"scavenge",duration:90,name:"附近搜刮",desc:"到附近店舖及公共空間尋找物資",icon:"⌕",cost:22,kind:"out"},
+    {id:"water",duration:25,name:"收集及處理食水",desc:"補充可用食水，消耗時間",icon:"≈",cost:8,kind:"home"},
+    {id:"rest",duration:120,name:"休息與整理",desc:"休息兩小時，恢復體力及精神",icon:"☾",cost:4,kind:"home"},
+    {id:"radio",duration:20,name:"監聽緊急廣播",desc:"獲取區域風險與撤離線索",icon:"⌁",cost:5,kind:"home"},
+    {id:"community",duration:35,name:"聯絡鄰里",desc:"建立互助關係，可能獲得支援",icon:"◎",cost:10,kind:"home"},
+    {id:"travel",duration:150,name:"前往其他地區",desc:"改變位置，尋找不同資源",icon:"➜",cost:28,kind:"out"},
+    {id:"craft",duration:55,name:"製作簡易防禦裝置",desc:"消耗五金材料提升據點防禦",icon:"⚒",cost:15,kind:"home"}
   ],
   events:[
     {id:"knock",title:"深夜的敲門聲",text:"有人在走廊急促敲門，自稱與家人失散。門外傳來不尋常的拖行聲。",choices:[
@@ -86,7 +86,7 @@ window.HKDATA = {
   upgrades:[
     {id:"door",name:"門口加固",cost:{materials:2},defense:12,desc:"提升入口防禦"},
     {id:"window",name:"窗戶遮蔽",cost:{materials:1},defense:5,desc:"減少光線及外部注意"},
-    {id:"water-storage",name:"蓄水與分類",cost:{materials:1},defense:0,desc:"每日食水消耗降低 0.3L"},
+    {id:"water-storage",name:"蓄水與分類",cost:{materials:1},defense:0,desc:"每日食水消耗由 3.0L 降至 2.7L"},
     {id:"alarm",name:"簡易警報",cost:{battery:1,materials:1},defense:8,desc:"提早察覺接近的危險"}
   ]
 };

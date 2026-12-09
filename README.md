@@ -2,6 +2,20 @@
 
 一款純前端、繁體中文、香港城市背景的 Roguelite 生存模擬遊戲。
 
+## v2.0 更新
+
+- 修正每日結算：以完整 24 小時累積時間觸發，不再依賴 00:00。
+- 爆發時段會套用到遊戲時鐘。
+- 休息兩小時恢復體力；每日基本睡眠及重心另行結算。
+- 食水每日消耗 3L，糧食以每日口糧包計算。
+- 庫存顯示各自續航日數及最短物資續航。
+- 食水／糧食短缺按缺口比例扣減，並消耗實際剩餘庫存。
+- 收水設每日上限，防止無限刷水。
+- v1 存檔遷移至 v2 時間結構。
+- 新增時間引擎 regression test。
+
+完整設計文件：[`GDD-v2.md`](GDD-v2.md)；本輪技術審查：[`REVIEW-v2.md`](REVIEW-v2.md)。
+
 ## 功能
 
 - 三位隨機香港角色供玩家選擇；年齡、職業、地區、居所、能力與技能標籤會影響開局。
@@ -11,8 +25,17 @@
 - 事件抉擇、搜刮、移動、廣播、鄰里互助。
 - 香港十八區抽象風險地圖。
 - 據點改裝、每日重心、1×/2×/4× 快轉。
-- 90 日結局、生存履歷、圖鑑紀錄及跨局物資遺產。
+- 90 日生存結算、生存履歷及初步跨局物資遺產；多線結局及完整圖鑑仍在開發中。
 - LocalStorage 本機存檔；不設帳戶、不上傳玩家資料。
+
+## 測試
+
+需要 Node.js：
+
+```bash
+node tests/time-engine.test.cjs
+node tests/resource-model.test.cjs
+```
 
 ## 本機執行
 
@@ -73,6 +96,12 @@ Cloudflare Pages 預設會提供 `your-project.pages.dev`。如要使用自訂 `
 ├── styles.css
 ├── data.js
 ├── game.js
+├── GDD-v2.md
+├── REVIEW-v2.md
+├── tests/
+│   ├── time-engine.test.cjs
+│   ├── resource-model.test.cjs
+│   └── README.md
 ├── assets/
 │   └── favicon.svg
 └── .github/
