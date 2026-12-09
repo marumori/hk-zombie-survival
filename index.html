@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="香港喪屍爆發：一款以香港城市生活為背景的文字策略生存模擬遊戲。">
+  <title>末日香港 — 生存模擬</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="末日香港首頁"><span class="brand-mark">HK</span><span>末日香港 <small>OUTBREAK SIMULATOR</small></span></a>
+      <div class="top-actions">
+        <span id="save-status" class="save-status">本機存檔</span>
+        <button id="sound-toggle" class="icon-btn" title="音效開關" aria-label="音效開關">♫</button>
+        <button id="help-btn" class="icon-btn" title="遊戲說明">?</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="screen-start" class="screen start-screen">
+        <div class="hero">
+          <div class="eyebrow"><span class="pulse"></span> HONG KONG · EMERGENCY BROADCAST</div>
+          <h1>城市失序。<br><em>你能活過第幾日？</em></h1>
+          <p class="hero-copy">從熟悉的香港街區開始，在斷水、停電、交通癱瘓與感染者擴散之中，作出每一個代價高昂的決定。</p>
+          <div class="hero-stats">
+            <div><strong>18</strong><span>香港地區</span></div>
+            <div><strong>90</strong><span>生存日數</span></div>
+            <div><strong>∞</strong><span>不同人生</span></div>
+          </div>
+          <div class="start-actions">
+            <button id="new-game" class="btn btn-primary btn-large">開始新人生 <span>→</span></button>
+            <button id="continue-game" class="btn btn-secondary btn-large" hidden>繼續上次存檔</button>
+          </div>
+          <p class="micro-note">純前端單機遊戲 · 進度只儲存在此裝置的瀏覽器</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div><div class="skyline"></div>
+          <div class="scanline"></div>
+          <div class="art-label">HK / 22° 18' N<br>EMERGENCY LEVEL: RED</div>
+          <div class="art-bottom">DAY 01 — THE FIRST NIGHT</div>
+        </div>
+      </section>
+
+      <section id="screen-setup" class="screen" hidden>
+        <div class="section-head">
+          <div><div class="eyebrow">CHARACTER GENERATION</div><h2>選擇你的起點</h2><p>每個香港人的生活背景，都是一種生存優勢，也可能是致命弱點。</p></div>
+          <button id="back-start" class="btn btn-ghost">← 返回</button>
+        </div>
+        <div class="setup-grid">
+          <div class="setup-panel">
+            <label class="field-label" for="outbreak-time">爆發時間</label>
+            <select id="outbreak-time" class="select">
+              <option value="weekday-am">平日 08:30 · 返工高峰</option>
+              <option value="weekday-pm">平日 18:30 · 放工人潮</option>
+              <option value="weekend">週末 15:00 · 商場與街市</option>
+              <option value="storm">八號風球前夕 · 交通受阻</option>
+              <option value="night">深夜 03:00 · 城市沉睡</option>
+            </select>
+            <label class="field-label" for="difficulty">生存難度</label>
+            <select id="difficulty" class="select">
+              <option value="normal">標準 · 有挑戰但可逆轉</option>
+              <option value="hard">困難 · 資源稀缺</option>
+              <option value="nightmare">末日 · 低容錯率</option>
+            </select>
+            <div class="brief-card"><span class="brief-icon">⌁</span><div><b>真實城市，模擬事件</b><p>地區人口密度、地形與生活設施會影響事件權重；角色及事件均由遊戲模型生成，並非即時政府警報。</p></div></div>
+            <button id="reroll" class="btn btn-secondary full">重新生成三位香港人 ↻</button>
+          </div>
+          <div class="candidates-wrap">
+            <div class="candidate-heading"><span>AVAILABLE SURVIVORS</span><span id="reroll-count">第 1 組</span></div>
+            <div id="candidates" class="candidates"></div>
+            <button id="start-selected" class="btn btn-primary full" disabled>以此身份開始生存 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-game" class="screen game-screen" hidden>
+        <div class="game-topline">
+          <div><div class="eyebrow" id="phase-label">DAY 01 · HOUR 00</div><h2 id="game-location-title">香港 · 生存中</h2></div>
+          <div class="game-top-actions"><button id="save-now" class="btn btn-ghost">儲存</button><button id="restart-btn" class="btn btn-ghost">重新開始</button></div>
+        </div>
+        <div class="game-layout">
+          <aside class="left-column">
+            <div class="panel identity-panel">
+              <div class="identity-top"><div id="avatar" class="avatar">生</div><div><b id="player-name">生還者</b><span id="player-job">職業</span></div></div>
+              <div class="identity-meta"><span id="player-age">32 歲</span><span id="player-district">東區</span><span id="player-home">住宅</span></div>
+              <div class="stats">
+                <div class="stat"><div><span>生命</span><b id="health-value">100</b></div><div class="meter"><i id="health-bar"></i></div></div>
+                <div class="stat"><div><span>體力</span><b id="stamina-value">85</b></div><div class="meter"><i id="stamina-bar"></i></div></div>
+                <div class="stat"><div><span>精神</span><b id="sanity-value">90</b></div><div class="meter"><i id="sanity-bar"></i></div></div>
+                <div class="stat"><div><span>感染風險</span><b id="infection-value">0</b></div><div class="meter danger"><i id="infection-bar"></i></div></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-title"><span>物資庫存</span><small>背包與家中</small></div>
+              <div id="inventory" class="inventory"></div>
+              <div class="weight-row"><span>負重</span><b id="weight-value">0 / 30 kg</b></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title"><span>生存狀態</span><small>每日消耗</small></div>
+              <div class="survival-lines" id="survival-lines"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title"><span>本日重心</span><small>Day 2 起可快轉</small></div>
+              <select id="focus-select" class="select select-small">
+                <option value="fortify">加固住所</option><option value="scavenge">周邊搜刮</option><option value="rest">休養節流</option><option value="community">聯絡鄰里</option><option value="radio">監聽廣播</option><option value="explore">探索新區</option>
+              </select>
+              <div class="speed-row"><button data-speed="1" class="speed active">1×</button><button data-speed="2" class="speed">2×</button><button data-speed="4" class="speed">4×</button></div>
+              <button id="advance-day" class="btn btn-primary full">推進至下一日 →</button>
+            </div>
+          </aside>
+
+          <section class="center-column">
+            <div class="panel alert-panel" id="alert-panel"><span class="alert-dot"></span><div><b id="alert-title">緊急廣播</b><p id="alert-text">城市多區出現暴力事件，請留在室內。</p></div></div>
+            <div class="panel action-panel">
+              <div class="panel-title"><span>你要怎樣做？</span><small id="action-time">尚未行動</small></div>
+              <div id="actions" class="actions-grid"></div>
+            </div>
+            <div class="panel map-panel">
+              <div class="panel-title"><span>區域態勢</span><small>示意地圖 · 非導航用途</small></div>
+              <div id="district-map" class="district-map"></div>
+              <div class="map-legend"><span><i class="legend-safe"></i>相對安全</span><span><i class="legend-warn"></i>風險升高</span><span><i class="legend-danger"></i>高危</span></div>
+            </div>
+            <div class="panel event-panel">
+              <div class="panel-title"><span>突發抉擇</span><small id="event-count">等待事件</small></div>
+              <div id="event-card" class="event-card"><div class="empty-event">暫時沒有需要你決定的突發事件。<br>留意廣播與周邊動靜。</div></div>
+            </div>
+          </section>
+
+          <aside class="right-column">
+            <div class="panel journal-panel">
+              <div class="panel-title"><span>生存日誌</span><small>最新紀錄</small></div>
+              <div id="journal" class="journal"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title"><span>同伴與鄰里</span><small id="companion-count">0 人</small></div>
+              <div id="companions" class="companions"><p class="muted">尚未建立互助關係。</p></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title"><span>據點改裝</span><small>住所防禦</small></div>
+              <div id="upgrades" class="upgrades"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-title"><span>生存里程</span><small>當局紀錄</small></div>
+              <div id="milestones" class="milestones"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="screen-ending" class="screen ending-screen" hidden>
+        <div class="ending-card">
+          <div class="eyebrow">SURVIVAL RECORD · FINAL REPORT</div>
+          <div id="ending-icon" class="ending-icon">✦</div>
+          <h2 id="ending-title">生存紀錄</h2>
+          <p id="ending-copy"></p>
+          <div id="final-stats" class="final-stats"></div>
+          <div class="record-card" id="record-card">
+            <div class="record-top"><span>末日香港 / 生存履歷</span><span>HK-SURVIVOR</span></div>
+            <div class="record-name" id="record-name">生還者</div>
+            <div class="record-bottom"><span id="record-days">DAY 01</span><span id="record-rank">全港存活百分位計算中</span></div>
+          </div>
+          <div class="ending-actions"><button id="share-record" class="btn btn-secondary">複製生存履歷</button><button id="new-run" class="btn btn-primary">開始下一局 →</button></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card"><button id="modal-close" class="modal-close" aria-label="關閉">×</button><div class="eyebrow">FIELD MANUAL</div><h2 id="modal-title">生存手冊</h2><div id="modal-content"></div></div>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <footer><span>末日香港 · OUTBREAK SIMULATOR</span><span>純娛樂模擬 · 非官方緊急資訊</span></footer>
+  </div>
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
